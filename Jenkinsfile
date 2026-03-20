@@ -40,7 +40,7 @@ spec:
   environment {
     REGISTRY      = 'harbor.local:30443'
     IMAGE_REPO    = 'myapp/my-service'
-    GITOPS_REPO   = 'https://github.com/yourorg/app-manifests.git'  // 🏷️
+    GITOPS_REPO   = 'https://github.com/ssuuo/app-manifests.git'
     GITOPS_BRANCH = 'main'
     MANIFEST_FILE = 'manifests/deployment.yaml'
     REPO_PULL     = "${REGISTRY}/${IMAGE_REPO}"
@@ -50,8 +50,8 @@ spec:
     stage('Checkout') {
       steps {
         git branch: 'main',
-            credentialsId: 'github-token',  // 🏷️
-            url: 'https://github.com/yourorg/app-source.git'  // 🏷️
+            credentialsId: 'github-token',
+            url: 'https://github.com/ssuuo/app-source.git'
         script {
           env.SHORT_SHA = sh(script: 'git rev-parse --short HEAD', returnStdout: true).trim()
           env.IMAGE_TAG = "${env.BUILD_NUMBER}-${env.SHORT_SHA}"
@@ -65,7 +65,7 @@ spec:
       steps {
         container('kaniko') {
           withCredentials([usernamePassword(
-            credentialsId: 'harbor-robot-credentials',  // 🏷️
+            credentialsId: 'harbor-robot-credentials', 
             usernameVariable: 'HUSER',
             passwordVariable: 'HPASS'
           )]) {
@@ -100,7 +100,7 @@ spec:
       steps {
         container('tools') {
           withCredentials([usernamePassword(
-            credentialsId: 'github-token',  // 🏷️
+            credentialsId: 'github-token', 
             usernameVariable: 'GUSER',
             passwordVariable: 'GTOKEN'
           )]) {
