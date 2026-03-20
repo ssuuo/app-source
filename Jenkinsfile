@@ -8,7 +8,7 @@ apiVersion: v1
 kind: Pod
 spec:
   hostAliases:
-  - ip: "172.18.0.2"
+  - ip: "172.18.0.4"
     hostnames:
     - "harbor.local"
   containers:
@@ -38,7 +38,7 @@ spec:
   }
 
   environment {
-    REGISTRY      = 'harbor.local:30443'
+    REGISTRY      = 'harbor.local:30003'
     IMAGE_REPO    = 'myapp/my-service'
     GITOPS_REPO   = 'https://github.com/ssuuo/app-manifests.git'
     GITOPS_BRANCH = 'main'
