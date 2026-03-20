@@ -5,9 +5,9 @@ pipeline {
         HARBOR_URL        = 'harbor.local:30443'
         HARBOR_PROJECT    = 'myapp'
         IMAGE_NAME        = 'my-service'
-        HARBOR_CREDENTIAL = 'jenkins-robot'
-        GIT_MANIFEST_REPO = 'https://github.com/yourorg/app-manifests.git'
-        GIT_CREDENTIAL    = 'git-token'
+        HARBOR_CREDENTIAL = 'harbor-robot-credentials'
+        GIT_MANIFEST_REPO = 'https://github.com/ssuuo/app-manifests.git'
+        GIT_CREDENTIAL    = 'github-token'
         MANIFEST_PATH     = 'manifests/deployment.yaml'
     }
 
